@@ -71,7 +71,9 @@ return {
       ---@type lspconfig.options
       servers = {
         -- pyright will be automatically installed with mason and loaded with lspconfig
+        --
         pyright = {},
+        copilot = { enabled = false },
       },
     },
   },
@@ -121,18 +123,25 @@ return {
     opts = {
       ensure_installed = {
         "bash",
+        "ccs",
         "html",
         "javascript",
         "json",
+        "latex",
         "lua",
         "markdown",
         "markdown_inline",
+        "norg",
         "python",
         "query",
         "regex",
+        "scss",
+        "svelte",
         "tsx",
         "typescript",
+        "typst",
         "vim",
+        "vue",
         "yaml",
       },
     },
@@ -151,7 +160,16 @@ return {
       })
     end,
   },
-
+  -- install with yarn or npm
+  {
+    "iamcco/markdown-preview.nvim",
+    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
+    build = "cd app && yarn install",
+    init = function()
+      vim.g.mkdp_filetypes = { "markdown" }
+    end,
+    ft = { "markdown" },
+  },
   -- the opts function can also be used to change the default opts:
   {
     "nvim-lualine/lualine.nvim",
